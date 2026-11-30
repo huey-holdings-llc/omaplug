@@ -14,6 +14,10 @@ lint = "/usr/lib/qt6/bin/qmllint"
 if not Path(lint).is_file():
     lint = shutil.which("qmllint")
 if not shell or not lint:
+    # CI has no Omarchy shell; it opts out explicitly so a local run never skips silently.
+    if os.environ.get("OMAPLUG_SKIP_QML_IMPORT") == "1":
+        print("qml-import-test: skipped (no Omarchy shell sources or qmllint)")
+        raise SystemExit(0)
     raise SystemExit("qml-import-test: requires Omarchy shell sources and qmllint")
 
 with tempfile.TemporaryDirectory(prefix="omaplug-qml-") as directory:

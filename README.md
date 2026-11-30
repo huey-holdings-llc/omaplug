@@ -2,12 +2,14 @@
 
 **A small tool for managing your Omarchy plugins.**
 
-[![Marketplace](https://img.shields.io/badge/Omarchy_Marketplace-listed-blue)](https://plugins.omarchy.org/plugin.html?id=omaplug) [![Verified](https://img.shields.io/badge/Automated_Security_Baseline-verified-brightgreen)](https://github.com/omacom/omarchy-plugin-marketplace/blob/main/SECURITY.md#automated-security-baseline) [![hearts](https://stats.ussego.com/api/badges/hearts/omaplug.svg)](https://stats.ussego.com/plugins/omaplug) [![views](https://stats.ussego.com/api/badges/views/omaplug.svg)](https://stats.ussego.com/plugins/omaplug) [![copies](https://stats.ussego.com/api/badges/copies/omaplug.svg)](https://stats.ussego.com/plugins/omaplug)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
-Access it right from the Omarchy bar — it gives you a centralized place to view and organize the plugins you have installed. Here are a few things you can use it for:
+> **Maintained continuation.** Omaplug was created by **Fross** (`fross100` on GitHub). In November 2026 the original repository and account were deleted. Huey Holdings LLC picked it up from a complete local clone, so every commit and its author are preserved here. All credit for the design and every release through 1.7.4 goes to Fross and the contributors listed below. If you installed from the old URL, see [Moving from the old repository](#moving-from-the-old-repository).
+
+Access it right from the Omarchy bar. It gives you a centralized place to view and organize the plugins you have installed. Here are a few things you can use it for:
 
 - Easily turn individual plugins on or off as needed.
-- Check for available updates and update them individually — or all at once.
+- Check for available updates and update them individually, or all at once.
 - Remove plugins individually, or several in one go.
 - Jump straight to each plugin's repo, or browse the [Omarchy marketplace](https://plugins.omarchy.org).
 
@@ -52,19 +54,19 @@ Omaplug is listed on the marketplace: [plugins.omarchy.org/plugin.html?id=omaplu
 
 ## What it can do
 
-- **🔌 Enable / disable** — every discovered plugin (Omarchy's own and third-party) gets a simple toggle. Flipping it goes through the same registry the `omarchy plugin enable/disable` command uses, so what you see here is always what's really running.
-- **🔄 Check for updates** — scans every installed third-party plugin and distinguishes clean updates from local plugins, symlinked development plugins, local changes, and genuine fetch errors.
-- **⬆️ Update (or update everything)** — apply one update, or finish every proven-safe pending update from a single click, even while Omarchy reloads changed plugins.
-- **🛡️ Review before installing** — inspect a plugin's icon, name, version, description, source, and marketplace status before installation.
-- **⚙️ Configure updates and launcher access** — choose automatic update checks, bulk-update scope, and whether Omaplug appears in the Omarchy Apps menu.
-- **⌨️ Set plugin shortcuts** — assign per-plugin keyboard shortcuts with live conflict checking.
-- **📊 See clear plugin status** — distinguish Verified, Unverified, Update Unverified, and unlisted plugins.
-- **↔️ Arrange the bar** — reorder bar plugins and access their actions from a clearer management layout.
-- **➕ Install** — paste a git repo URL and add a plugin in one step. It'll warn you first that plugins run as unsandboxed code, because honesty is the default here.
-- **🗑️ Remove** — third-party plugins only. Trash one, or enter Select mode to check several and remove them all at once (with a confirmation, no accidents).
-- **🔗 Source link** — every git-managed plugin gets a `SOURCE` button that jumps straight to its repo page.
-- **🔍 Search & filter** — narrow the list to Omarchy plugins, third-party plugins, or search by name, description, ID, author, or kind.
-- **♻️ Restart shell** — if a plugin ever acts up from stale compiled code, one button clears the QML cache and restarts the shell so everything reloads fresh.
+- **🔌 Enable / disable**: every discovered plugin (Omarchy's own and third-party) gets a simple toggle. Flipping it goes through the same registry the `omarchy plugin enable/disable` command uses, so what you see here is always what's really running.
+- **🔄 Check for updates**: scans every installed third-party plugin and distinguishes clean updates from local plugins, symlinked development plugins, local changes, and genuine fetch errors.
+- **⬆️ Update (or update everything)**: apply one update, or finish every proven-safe pending update from a single click, even while Omarchy reloads changed plugins.
+- **🛡️ Review before installing**: inspect a plugin's icon, name, version, description, source, and marketplace status before installation.
+- **⚙️ Configure updates and launcher access**: choose automatic update checks, bulk-update scope, and whether Omaplug appears in the Omarchy Apps menu.
+- **⌨️ Set plugin shortcuts**: assign per-plugin keyboard shortcuts with live conflict checking.
+- **📊 See clear plugin status**: distinguish Verified, Unverified, Update Unverified, and unlisted plugins.
+- **↔️ Arrange the bar**: reorder bar plugins and access their actions from a clearer management layout.
+- **➕ Install**: paste a git repo URL and add a plugin in one step. It'll warn you first that plugins run as unsandboxed code, because honesty is the default here.
+- **🗑️ Remove**: third-party plugins only. Trash one, or enter Select mode to check several and remove them all at once (with a confirmation, no accidents).
+- **🔗 Source link**: every git-managed plugin gets a `SOURCE` button that jumps straight to its repo page.
+- **🔍 Search & filter**: narrow the list to Omarchy plugins, third-party plugins, or search by name, description, ID, author, or kind.
+- **♻️ Restart shell**: if a plugin ever acts up from stale compiled code, one button clears the QML cache and restarts the shell so everything reloads fresh.
 
 ## Bar plugin folder
 
@@ -87,7 +89,7 @@ The row then reads `by Mystical89 ↗ · based on AlexMedela ↗`: the first lin
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/fross100/omaplug --enable
+omarchy plugin add https://github.com/huey-holdings-llc/omaplug --enable
 ```
 
 ## Settings
@@ -129,7 +131,7 @@ omarchy plugin remove omaplug
 
 ## Remove manually
 
-No terminal? No problem — or maybe you just like doing things the hands-on way. Here's how to remove it by hand:
+No terminal? No problem. Or maybe you just like doing things the hands-on way. Here's how to remove it by hand:
 
 1. Delete the plugin folder:
 
@@ -152,6 +154,21 @@ omarchy-restart-shell
 - `git`, `jq`, `python3`, and the `omarchy` CLI
 - Standard coreutils (`setsid`, `nohup`, `timeout`, `sed`)
 
+## Moving from the old repository
+
+If `omarchy update` says a plugin needs attention because `fross100/omaplug` can't be fetched, point your install here. Nothing else changes, and the plugin id stays `omaplug`:
+
+```bash
+git -C ~/.config/omarchy/plugins/omaplug remote set-url origin https://github.com/huey-holdings-llc/omaplug
+omarchy plugin update omaplug
+```
+
+## Credits
+
+- **Fross** ([fross100](https://github.com/fross100), account since deleted): creator and maintainer through 1.7.4.
+- Contributors before the handover: msouza10, fajar sp, EdgeIQ-Labs, Diego Gasparis Escobedo, Fred Nix, Maarten Tolhuijs, mystical, Hugo Rolim Filho, Gabriele Viganò, Devanshu Verma, David, Bappoz, argrig666.
+- Maintained since 1.7.5 by [Huey Holdings LLC](https://huey-holdings.com).
+
 ## License
 
-[MIT](LICENSE) © 2026 Fross
+[MIT](LICENSE) © 2026 Fross, © 2026 Huey Holdings LLC
