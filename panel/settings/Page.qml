@@ -156,7 +156,7 @@ Item {
         accent: Commons.Color.accent
         fontFamily: page.fontFamily
         fontSize: Style.font.caption
-        onClicked: page.openUrlRequested("https://github.com/fross100/omaplug/releases/tag/v" + encodeURIComponent(page.pluginVersion))
+        onClicked: page.openUrlRequested("https://github.com/huey-holdings-llc/omaplug/releases/tag/v" + encodeURIComponent(page.pluginVersion))
       }
     }
   }
